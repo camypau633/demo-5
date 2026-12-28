@@ -1,0 +1,67 @@
+name: Install bakery photos
+on:
+  push:
+    paths:
+      - "index.html"
+      - "bakery-photos.zip"
+      - ".github/workflows/import-bakery-photos.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  install-photos:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Extract local JPEG files and connect them
+        run: |
+          test -f bakery-photos.zip
+          unzip -o bakery-photos.zip -d .
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+
+          script_path = Path("script.js")
+          script = script_path.read_text(encoding="utf-8")
+          names = [
+              "chicken-mushroom", "meat-potato", "cheese-spinach",
+              "apple", "cherry", "lemon", "filter-coffee", "black-tea"
+          ]
+          for product_id, filename in zip(names, [
+              "chicken-mushroom.jpg", "meat-potato.jpg", "cheese-spinach.jpg",
+              "apple-pie.jpg", "cherry-pie.jpg", "lemon-tart.jpg",
+              "filter-coffee.jpg", "black-tea.jpg"
+          ]):
+              pattern = r'(id: "' + re.escape(product_id) + r'"[\\s\\S]*?image: ")[^"]+(")'
+              script, count = re.subn(pattern, r'\\g<1>images/' + filename + r'\\g<2>', script, count=1)
+              if count != 1:
+                  raise SystemExit(f"Could not update image path for {product_id}")
+              if not Path("images", filename).is_file():
+                  raise SystemExit(f"Missing image: images/{filename}")
+          script_path.write_text(script, encoding="utf-8")
+
+          index_path = Path("index.html")
+          index = index_path.read_text(encoding="utf-8")
+          index, count = re.subn(
+              r'(<img class="hero-image" src=")[^"]+',
+              r'\\g<1>images/apple-pie.jpg',
+              index,
+              count=1
+          )
+          if count != 1:
+              raise SystemExit("Could not update hero image")
+          index_path.write_text(index, encoding="utf-8")
+          PY
+
+          rm bakery-photos.zip
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add images script.js index.html bakery-photos.zip
+          git commit -m "Install local bakery product photos" || echo "No changes to commit"
+          git push
