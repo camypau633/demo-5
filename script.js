@@ -8,7 +8,7 @@
     { id: "apple", name: "Яблочный пирог", category: "sweet", categoryLabel: "Сладкий пирог", weight: "900 г", ingredients: "Яблоки, корица, сахар, сливочное масло", price: 690, image: "images/apple-pie.jpg?v=20261228-1", alt: "Домашний яблочный пирог с румяной корочкой" },
     { id: "cherry", name: "Вишнёвый пирог", category: "sweet", categoryLabel: "Сладкий пирог", weight: "900 г", ingredients: "Вишня, сахар, ваниль, пшеничная мука", price: 790, image: "images/cherry-pie.jpg?v=20261228-1", alt: "Вишнёвый пирог с решёткой из теста" },
     { id: "lemon", name: "Лимонный чизкейк", category: "sweet", categoryLabel: "Сладкая выпечка", weight: "800 г", ingredients: "Лимон, яйца, сливки, сливочное масло", price: 850, image: "images/lemon-tart.jpg?v=20261228-1", alt: "Лимонный чизкейк с нежной лимонной начинкой" },
-    { id: "filter-coffee", name: "Фильтр-кофе", category: "drinks", categoryLabel: "Напиток", weight: "250 мл", ingredients: "Зерновой кофе, фильтрованная вода", price: 180, image: "images/filter-coffee.jpg?v=20261228-1", alt: "Чашка чёрного фильтр-кофе на кофейных зёрнах" },
+    { id: "filter-coffee", name: "Кофе", category: "drinks", categoryLabel: "Напиток", weight: "250 мл", ingredients: "Зерновой кофе, фильтрованная вода", price: 180, image: "images/filter-coffee.jpg?v=20261228-1", alt: "Чашка свежесваренного чёрного кофе на кофейных зёрнах" },
     { id: "black-tea", name: "Чёрный чай", category: "drinks", categoryLabel: "Напиток", weight: "400 мл", ingredients: "Чёрный чай, вода, бергамот", price: 140, image: "images/black-tea.jpg?v=20261228-1", alt: "Чашка свежезаваренного чёрного чая" }
   ];
 
