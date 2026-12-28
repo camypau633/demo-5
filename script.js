@@ -19,6 +19,7 @@
   const cartItems = document.getElementById("cart-items");
   const cartEmpty = document.getElementById("cart-empty");
   const cartCheckout = document.getElementById("cart-checkout");
+  const orderSuccess = document.getElementById("order-success");
   const cartCount = document.getElementById("cart-count");
   const drawerCount = document.getElementById("drawer-count");
   const toast = document.getElementById("toast");
@@ -233,18 +234,25 @@
     const orderNumber = String(Date.now()).slice(-6);
     const total = getSubtotal() - (fulfillment === "pickup" ? Math.round(getSubtotal() * 0.1) : 0);
     const orderDescription = lines.map((line) => line.product.name + " × " + line.quantity).join(", ");
-    document.getElementById("drawer-content").innerHTML = `
-      <div class="order-success">
-        <div class="success-mark" aria-hidden="true">✓</div>
-        <p class="eyebrow" style="justify-content:center"><span></span>ЗАЯВКА СОЗДАНА</p>
-        <h3>Спасибо, ${escapeHtml(name)}.</h3>
-        <p>Номер заказа №${orderNumber}.<br>${escapeHtml(orderDescription)}.<br>Сумма товаров: ${formatPrice(total)}.<br>Свяжемся по номеру ${escapeHtml(phone)} для подтверждения времени и доставки.</p>
-        <p class="form-caption">Демонстрационный режим: данные не отправлены в пекарню. Для приёма реальных заказов нужно подключить серверную форму или сервис заявок.</p>
-        <button class="button button-olive" id="success-close" type="button">Вернуться к меню</button>
-      </div>`;
+    cartItems.hidden = true;
+    cartEmpty.hidden = true;
+    cartCheckout.hidden = true;
+    orderSuccess.hidden = false;
+    orderSuccess.innerHTML = `
+      <div class="success-mark" aria-hidden="true">✓</div>
+      <p class="eyebrow" style="justify-content:center"><span></span>ЗАЯВКА СОЗДАНА</p>
+      <h3>Спасибо, ${escapeHtml(name)}.</h3>
+      <p>Номер заказа №${orderNumber}.<br>${escapeHtml(orderDescription)}.<br>Сумма товаров: ${formatPrice(total)}.<br>Свяжемся по номеру ${escapeHtml(phone)} для подтверждения времени и доставки.</p>
+      <p class="form-caption">Демонстрационный режим: данные не отправлены в пекарню. Для приёма реальных заказов нужно подключить серверную форму или сервис заявок.</p>
+      <button class="button button-olive" id="success-close" type="button">Вернуться к меню</button>`;
     document.getElementById("success-close").addEventListener("click", () => {
       cart = {};
       saveCart();
+      document.getElementById("order-name").value = "";
+      document.getElementById("order-phone").value = "";
+      orderAddress.value = "";
+      orderSuccess.hidden = true;
+      cartItems.hidden = false;
       renderProducts();
       renderCart();
       closeCart();
