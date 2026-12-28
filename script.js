@@ -2,14 +2,14 @@
   "use strict";
 
   const products = [
-    { id: "chicken-mushroom", name: "Курица и грибы", category: "savory", categoryLabel: "Сытный пирог", weight: "1 000 г", ingredients: "Курица, шампиньоны, сливки, лук", price: 890, image: "images/chicken-mushroom.jpg", alt: "Куриный пирог с грибами и золотистой корочкой" },
-    { id: "meat-potato", name: "Мясо и картофель", category: "savory", categoryLabel: "Сытный пирог", weight: "1 000 г", ingredients: "Говядина, картофель, лук, чёрный перец", price: 950, image: "images/meat-potato.jpg", alt: "Мясной пирог с говядиной и картофелем" },
-    { id: "cheese-spinach", name: "Сыр и шпинат", category: "savory", categoryLabel: "Сытный пирог", weight: "900 г", ingredients: "Сыр, шпинат, яйцо, сливочное масло", price: 820, image: "images/cheese-spinach.jpg", alt: "Греческий пирог со шпинатом и сыром фета" },
-    { id: "apple", name: "Яблочный пирог", category: "sweet", categoryLabel: "Сладкий пирог", weight: "900 г", ingredients: "Яблоки, корица, сахар, сливочное масло", price: 690, image: "images/apple-pie.jpg", alt: "Домашний яблочный пирог с румяной корочкой" },
-    { id: "cherry", name: "Вишнёвый пирог", category: "sweet", categoryLabel: "Сладкий пирог", weight: "900 г", ingredients: "Вишня, сахар, ваниль, пшеничная мука", price: 790, image: "images/cherry-pie.jpg", alt: "Вишнёвый пирог с решёткой из теста" },
-    { id: "lemon", name: "Лимонный тарт", category: "sweet", categoryLabel: "Сладкая выпечка", weight: "800 г", ingredients: "Лимон, яйца, сливки, сливочное масло", price: 850, image: "images/lemon-tart.jpg", alt: "Лимонный тарт с яркой лимонной начинкой" },
-    { id: "filter-coffee", name: "Фильтр-кофе", category: "drinks", categoryLabel: "Напиток", weight: "250 мл", ingredients: "Зерновой кофе, фильтрованная вода", price: 180, image: "images/filter-coffee.jpg", alt: "Чашка чёрного фильтр-кофе на кофейных зёрнах" },
-    { id: "black-tea", name: "Чёрный чай", category: "drinks", categoryLabel: "Напиток", weight: "400 мл", ingredients: "Чёрный чай, вода, бергамот", price: 140, image: "images/black-tea.jpg", alt: "Чашка свежезаваренного чёрного чая" }
+    { id: "chicken-mushroom", name: "Курица и грибы", category: "savory", categoryLabel: "Сытный пирог", weight: "1 000 г", ingredients: "Курица, шампиньоны, сливки, лук", price: 890, image: "images/chicken-mushroom.jpg?v=20261228-1", alt: "Куриный пирог с грибами и золотистой корочкой" },
+    { id: "meat-potato", name: "Мясо и картофель", category: "savory", categoryLabel: "Сытный пирог", weight: "1 000 г", ingredients: "Говядина, картофель, лук, чёрный перец", price: 950, image: "images/meat-potato.jpg?v=20261228-1", alt: "Мясной пирог с говядиной и картофелем" },
+    { id: "cheese-spinach", name: "Сыр и шпинат", category: "savory", categoryLabel: "Сытный пирог", weight: "900 г", ingredients: "Сыр, шпинат, яйцо, сливочное масло", price: 820, image: "images/cheese-spinach.jpg?v=20261228-1", alt: "Греческий пирог со шпинатом и сыром фета" },
+    { id: "apple", name: "Яблочный пирог", category: "sweet", categoryLabel: "Сладкий пирог", weight: "900 г", ingredients: "Яблоки, корица, сахар, сливочное масло", price: 690, image: "images/apple-pie.jpg?v=20261228-1", alt: "Домашний яблочный пирог с румяной корочкой" },
+    { id: "cherry", name: "Вишнёвый пирог", category: "sweet", categoryLabel: "Сладкий пирог", weight: "900 г", ingredients: "Вишня, сахар, ваниль, пшеничная мука", price: 790, image: "images/cherry-pie.jpg?v=20261228-1", alt: "Вишнёвый пирог с решёткой из теста" },
+    { id: "lemon", name: "Лимонный тарт", category: "sweet", categoryLabel: "Сладкая выпечка", weight: "800 г", ingredients: "Лимон, яйца, сливки, сливочное масло", price: 850, image: "images/lemon-tart.jpg?v=20261228-1", alt: "Лимонный тарт с яркой лимонной начинкой" },
+    { id: "filter-coffee", name: "Фильтр-кофе", category: "drinks", categoryLabel: "Напиток", weight: "250 мл", ingredients: "Зерновой кофе, фильтрованная вода", price: 180, image: "images/filter-coffee.jpg?v=20261228-1", alt: "Чашка чёрного фильтр-кофе на кофейных зёрнах" },
+    { id: "black-tea", name: "Чёрный чай", category: "drinks", categoryLabel: "Напиток", weight: "400 мл", ingredients: "Чёрный чай, вода, бергамот", price: 140, image: "images/black-tea.jpg?v=20261228-1", alt: "Чашка свежезаваренного чёрного чая" }
   ];
 
   const storageKey = "pekarnya4-cart-v1";
