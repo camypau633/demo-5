@@ -1,1 +1,130 @@
-<!-- temporary bootstrap -->
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#faf8f5">
+  <meta name="description" content="Пекарня №4 — сытные и сладкие пироги на заказ. Готовим после оформления, доставка по городу с 08:30 до 21:00.">
+  <title>Пекарня №4 — пироги на заказ с доставкой</title>
+  <link rel="preconnect" href="https://images.unsplash.com">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="topline"><div class="container topline-inner"><span>Печём после заказа</span><span>Доставка с 08:30 до 21:00</span><span>Бесплатно от 1 500 ₽</span></div></div>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#" aria-label="Пекарня №4 — на главную">
+        <span class="brand-symbol" aria-hidden="true"><span></span><span></span><span></span></span>
+        <span class="brand-name">Пекарня <b>№4</b><small>ПИРОГИ И ВЫПЕЧКА</small></span>
+      </a>
+      <nav class="main-nav" aria-label="Основная навигация">
+        <a href="#menu">Меню</a><a href="#delivery">Доставка и оплата</a><a href="#contacts">Контакты</a>
+      </nav>
+      <div class="header-right">
+        <div class="header-contact"><a href="tel:+78430000000">+7 (843) 000-00-00</a><span>ул. Ленина, 18</span></div>
+        <button class="cart-trigger" id="open-cart" type="button" aria-label="Открыть корзину">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.1 10.1a2 2 0 0 0 2 1.6h8.5a2 2 0 0 0 1.9-1.4L21 8H6"/><circle cx="10" cy="20" r="1.3"/><circle cx="18" cy="20" r="1.3"/></svg>
+          <span>Корзина</span><b id="cart-count">0</b>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow"><span></span>ПЕЧЁМ НА ЗАКАЗ ЗА 1,5 ЧАСА</p>
+          <h1>Горячие пироги с доставкой по городу <em>к точному времени</em></h1>
+          <p class="hero-lead">Готовим из свежего теста после оформления заказа. Бесплатная доставка при заказе от 1 500 ₽.</p>
+          <a class="button button-dark" href="#menu">Перейти в меню <span aria-hidden="true">↘</span></a>
+          <div class="hero-meta"><span><b>1,5 часа</b> — приготовление</span><i></i><span><b>08:30–21:00</b> — доставка</span></div>
+        </div>
+        <div class="hero-image-wrap">
+          <img class="hero-image" src="https://images.unsplash.com/photo-1778449470133-5ce3092a6c09?auto=format&fit=crop&w=1200&q=85" alt="Свежие румяные пироги на деревянном столе" fetchpriority="high">
+          <div class="hero-image-note"><span class="note-index">04 / 01</span><span>Сытные и сладкие<br>пироги из печи</span></div>
+          <span class="hero-stamp" aria-hidden="true">ПЕЧЁМ<br>СЕГОДНЯ</span>
+        </div>
+      </div>
+      <div class="container hero-bottom"><span>Казанская городская пекарня</span><span>Самовывоз · Доставка · Заказ к времени</span></div>
+    </section>
+
+    <section class="menu-section section" id="menu">
+      <div class="container">
+        <div class="section-head">
+          <div><p class="eyebrow"><span></span>МЕНЮ И ЦЕНЫ</p><h2>Что испечём сегодня</h2></div>
+          <p class="section-intro">Вес указан для целого изделия. Пироги готовим после заказа, напитки — перед выдачей.</p>
+        </div>
+        <div class="menu-toolbar">
+          <div class="tabs" role="tablist" aria-label="Категории меню">
+            <button class="tab is-active" type="button" role="tab" aria-selected="true" data-filter="all">Все <span>8</span></button>
+            <button class="tab" type="button" role="tab" aria-selected="false" data-filter="savory">Сытные</button>
+            <button class="tab" type="button" role="tab" aria-selected="false" data-filter="sweet">Сладкие</button>
+            <button class="tab" type="button" role="tab" aria-selected="false" data-filter="drinks">Напитки</button>
+          </div>
+          <span class="menu-note">Цены указаны в рублях</span>
+        </div>
+        <div class="product-grid" id="product-grid" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section class="delivery-section section" id="delivery">
+      <div class="container">
+        <div class="section-head delivery-head">
+          <div><p class="eyebrow"><span></span>ПОРЯДОК РАБОТЫ</p><h2>Доставка и оплата</h2></div>
+          <p class="section-intro">Условия заказа без скрытых пунктов. Время согласуем при подтверждении.</p>
+        </div>
+        <div class="delivery-grid">
+          <article class="delivery-card"><span class="delivery-number">01</span><div class="delivery-icon" aria-hidden="true">◷</div><h3>Время приготовления<br>и доставки</h3><p>На выпечку нужно около 1,5 часа. Доставляем ежедневно с 08:30 до 21:00. Ко времени — по предварительному согласованию.</p></article>
+          <article class="delivery-card"><span class="delivery-number">02</span><div class="delivery-icon" aria-hidden="true">⌂</div><h3>Самовывоз со скидкой 10%</h3><p>Заберите заказ в пекарне на ул. Ленина, 18. При самовывозе действует скидка 10% на меню.</p></article>
+          <article class="delivery-card"><span class="delivery-number">03</span><div class="delivery-icon" aria-hidden="true">₽</div><h3>Оплата при получении</h3><p>Картой или наличными курьеру. При самовывозе — картой или наличными на кассе.</p></article>
+        </div>
+        <div class="delivery-foot"><span>Доставка по городу</span><strong>Бесплатно от 1 500 ₽</strong><span>Для заказов меньшей суммы стоимость доставки уточнит оператор.</span></div>
+      </div>
+    </section>
+
+    <section class="order-banner">
+      <div class="container order-banner-inner"><div><p class="eyebrow"><span></span>К ЗАДАННОМУ ВРЕМЕНИ</p><h2>Пирог будет готов к вашему приезду</h2><p>Выберите позиции в меню и оставьте контакты в корзине.</p></div><a class="button button-light" href="#menu">Выбрать пироги <span aria-hidden="true">↗</span></a></div>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="contacts">
+    <div class="container footer-main">
+      <div class="footer-brand"><a class="brand brand-footer" href="#"><span class="brand-symbol" aria-hidden="true"><span></span><span></span><span></span></span><span class="brand-name">Пекарня <b>№4</b><small>ПИРОГИ И ВЫПЕЧКА</small></span></a><p>Печём сытные и сладкие пироги на заказ.</p></div>
+      <div class="footer-column"><span class="footer-label">АДРЕС</span><p>ул. Ленина, 18</p><p>Самовывоз из пекарни</p></div>
+      <div class="footer-column"><span class="footer-label">ЧАСЫ РАБОТЫ</span><p>Ежедневно</p><p>08:30–21:00</p></div>
+      <div class="footer-column"><span class="footer-label">ТЕЛЕФОН</span><a href="tel:+78430000000">+7 (843) 000-00-00</a><p>Заказы и вопросы</p></div>
+    </div>
+    <div class="container footer-bottom"><span>© <span id="current-year">2026</span> Пекарня №4</span><span>Состав и вес указаны для готового изделия.</span></div>
+  </footer>
+
+  <div class="drawer-backdrop" id="drawer-backdrop" hidden></div>
+  <aside class="cart-drawer" id="cart-drawer" role="dialog" aria-modal="true" aria-labelledby="cart-title" aria-hidden="true">
+    <div class="drawer-header"><div><p class="eyebrow"><span></span>ВАШ ЗАКАЗ</p><h2 id="cart-title">Корзина <span id="drawer-count">(0)</span></h2></div><button class="icon-button" id="close-cart" type="button" aria-label="Закрыть корзину">×</button></div>
+    <div class="drawer-content" id="drawer-content">
+      <div class="cart-items" id="cart-items"></div>
+      <div class="cart-empty" id="cart-empty"><span class="empty-mark">№4</span><h3>Пока ничего нет</h3><p>Добавьте пироги из меню — они появятся здесь.</p><button class="text-button" id="empty-go-menu" type="button">Перейти в меню <span>→</span></button></div>
+      <div class="cart-checkout" id="cart-checkout" hidden>
+        <div class="fulfillment-field"><span class="form-label">Как получить заказ</span><label class="choice-row"><input type="radio" name="fulfillment" value="delivery" checked><span>Доставка</span></label><label class="choice-row"><input type="radio" name="fulfillment" value="pickup"><span>Самовывоз <b>−10%</b></span></label></div>
+        <label class="form-label" for="order-address" id="address-label">Адрес доставки</label>
+        <input class="form-input" id="order-address" name="address" type="text" placeholder="Улица, дом, квартира" autocomplete="street-address">
+        <label class="form-label" for="order-name">Имя</label>
+        <input class="form-input" id="order-name" name="name" type="text" placeholder="Как к вам обращаться" autocomplete="name">
+        <label class="form-label" for="order-phone">Телефон</label>
+        <input class="form-input" id="order-phone" name="phone" type="tel" placeholder="+7 (___) ___-__-__" autocomplete="tel">
+        <div class="price-summary">
+          <div><span>Товары</span><strong id="subtotal">0 ₽</strong></div>
+          <div id="discount-row" hidden><span>Скидка за самовывоз</span><strong id="discount">−0 ₽</strong></div>
+          <div id="shipping-row"><span>Доставка</span><strong id="shipping">Уточняется</strong></div>
+          <div class="price-total"><span>К оплате</span><strong id="grand-total">0 ₽</strong></div>
+        </div>
+        <p class="cart-hint" id="cart-hint">Бесплатная доставка при заказе от 1 500 ₽. Для меньшей суммы стоимость доставки подтвердит оператор.</p>
+        <button class="button button-olive checkout-button" id="checkout-button" type="button">Оформить заказ <span aria-hidden="true">→</span></button>
+        <p class="form-caption">Заказ будет подтверждён по телефону. Сейчас форма работает в демонстрационном режиме.</p>
+      </div>
+    </div>
+  </aside>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
